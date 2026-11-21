@@ -138,7 +138,7 @@
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&mt_gui_sk LGUI LSHFT>, <&to 2>;
+            bindings = <&mt_gui_sk LSHFT LSHFT>, <&kp CAPS>;
         };
     };
 
@@ -246,11 +246,25 @@
             layers = <BASE>;
         };
 
-        // Hold I and O together to enable the mouse movement layer.
-        combo_io_mouse {
+        combo_io_caps_word {
             timeout-ms = <50>;
             key-positions = <8 9>;
+            bindings = <&caps_word>;
+            layers = <BASE>;
+        };
+
+        // Hold Y + H together to enable the mouse movement layer.
+        combo_yh_mouse {
+            timeout-ms = <50>;
+            key-positions = <6 18>;
             bindings = <&mo 4>;
+            layers = <BASE>;
+        };
+
+        combo_tg_gui {
+            timeout-ms = <50>;
+            key-positions = <5 17>;
+            bindings = <&kp LGUI>;
             layers = <BASE>;
         };
 
@@ -296,11 +310,32 @@
             layers = <0>;
         };
 
+        combo_shift_z_nav {
+            timeout-ms = <50>;
+            key-positions = <24 25>;
+            bindings = <&to 2>;
+            layers = <BASE>;
+        };
+
         combo_ui_esc {
             timeout-ms = <50>;
             key-positions = <7 8>;
             bindings = <&kp ESC>;
             layers = <0>;
+        };
+
+        combo_dev_parens_pg_up {
+            timeout-ms = <50>;
+            key-positions = <6 18>;
+            bindings = <&kp PG_UP>;
+            layers = <1>;
+        };
+
+        combo_dev_rparen_below_pg_dn {
+            timeout-ms = <50>;
+            key-positions = <18 30>;
+            bindings = <&kp PG_DN>;
+            layers = <1>;
         };
 
     };
@@ -324,7 +359,7 @@
                 &trans                 &trans                 &kp GRAVE              &kp MINUS              &kp EQUAL              &kp LS(COMMA)            &kp LPAR               &kp LBKT               &kp UP                 &kp RBKT               &trans                 &trans
                 &trans                 &td_shift_gui          &mt LALT EXCL          &mt LSHFT LS(BSLH)     &mt LCTRL AMPS         &kp LS(DOT)              &kp RPAR               &kp LEFT               &kp DOWN               &kp RIGHT              &trans                 &trans
                 &trans                 &trans                 &trans                 &trans                 &trans                 &trans                   &trans                 &trans                 &trans                 &trans                 &trans                 &trans
-                &kp PG_UP              &kp FSLH               &kp BSLH               &kp HOME               &kp END                &kp PG_DN
+                &none                  &kp FSLH               &kp BSLH               &kp HOME               &kp END                &none
             >;
         };
 
