@@ -19,6 +19,20 @@
             keep-mods = <(MOD_LALT|MOD_RALT)>;
         };
 
+        thumb_unshift_bspc: thumb_unshift_bspc {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp BSPC>, <&kp BSPC>;
+            mods = <MOD_LSFT>;
+        };
+
+        thumb_unshift_enter: thumb_unshift_enter {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp RET>, <&kp RET>;
+            mods = <MOD_LSFT>;
+        };
+
         mt: mod_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -227,6 +241,13 @@
             layers = <BASE>;
         };
 
+        combo_tg_backspace {
+            timeout-ms = <50>;
+            key-positions = <5 17>;
+            bindings = <&kp BSPC>;
+            layers = <BASE>;
+        };
+
         combo_er_backslash {
             timeout-ms = <50>;
             key-positions = <3 4>;
@@ -390,7 +411,7 @@
                 &trans                 &trans                 &trans                 &trans                 &trans                 &trans                   &trans                 &trans                 &trans                 &trans                 &trans                 &trans
                 &trans                 &trans                 &trans                 &trans                 &trans                 &trans                   &trans                 &trans                 &trans                 &trans                 &trans                 &trans
                 &trans                 &trans                 &trans                 &trans                 &trans                 &trans                   &trans                 &trans                 &trans                 &trans                 &trans                 &trans
-                &trans                 &trans                 &kp BSPC               &kp RET                &trans                 &trans
+                &trans                 &trans                 &thumb_unshift_bspc   &thumb_unshift_enter  &trans                 &trans
             >;
         };
     };
