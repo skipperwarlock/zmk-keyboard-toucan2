@@ -349,7 +349,7 @@
             display-name = "BASE";
             bindings = <
                 &kp GRAVE     &kp Q                  &kp W                  &kp E                  &kp R                  &mt DEL T                &mt PSCRN Y            &kp U                  &kp I                  &kp O                  &kp P                 &kp BSLH
-                &kp TAB                &kp A                  &mt LALT S             &mt LSHFT D            &mt LCTRL F            &kp G                    &kp H                  &mt RCTRL J            &mt RSHFT K             &mt RALT L             &lt 1 SEMI            &kp SQT
+                &kp TAB                &kp A                  &mt LALT S             &mt RSHFT D            &mt LCTRL F            &kp G                    &kp H                  &mt RCTRL J            &mt LSHFT K             &mt RALT L             &lt 1 SEMI            &kp SQT
                 &td_shift_caps         &kp Z                  &kp X                  &kp C                  &kp V                  &kp B                    &kp N                  &kp M                  &kp COMMA              &kp DOT                &kp FSLH              &kp RSHFT
                 &kp LGUI               &td_num                &bspc_tab              &thumb_rshift_layer   &kp SPACE              &kp DEL
             >;
