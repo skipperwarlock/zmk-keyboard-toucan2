@@ -250,6 +250,7 @@ struct tps43_config {
     int16_t report_rate_idle;
     int16_t report_rate_lp1;
     int16_t report_rate_lp2;
+    int16_t report_rate_lp2_usb;
     int16_t timeout_active;
     int16_t timeout_idle_touch;
     int16_t timeout_idle;
@@ -278,6 +279,7 @@ struct tps43_drv_data {
 };
 
 int tps43_set_sleep(const struct device *dev, bool sleep);
+int tps43_set_lp2_report_rate(const struct device *dev, uint16_t rate_ms);
 
 #ifdef __cplusplus
 }

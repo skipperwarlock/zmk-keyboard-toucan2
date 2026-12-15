@@ -14,6 +14,8 @@
 #include <zephyr/devicetree.h>
 #include <zmk/event_manager.h>
 #include <zmk/events/activity_state_changed.h>
+#include <zmk/events/usb_conn_state_changed.h>
+#include <zmk/usb.h>
 #include "tps43.h"
 
 #include <zephyr/logging/log.h>
@@ -75,7 +77,37 @@ static int on_activity_state(const zmk_event_t *eh) {
     return 0;
 }
 
+#if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
+static int on_usb_state(const zmk_event_t *eh) {
+    if (as_zmk_usb_conn_state_changed(eh) == NULL) {
+        return 0;
+    }
+
+    bool usb_powered = zmk_usb_is_powered();
+    for (size_t i = 0; i < ARRAY_SIZE(tps43_devs); i++) {
+        const struct device *dev = tps43_devs[i];
+        const struct tps43_config *config = dev->config;
+        int16_t rate_ms = usb_powered ? config->report_rate_lp2_usb : config->report_rate_lp2;
+
+        if (rate_ms <= 0) {
+            continue;
+        }
+
+        int ret = tps43_set_lp2_report_rate(dev, (uint16_t)rate_ms);
+        if (ret != 0) {
+            LOG_WRN("Unable to set trackpad LP2 rate for USB state %d: %d", usb_powered, ret);
+        }
+    }
+
+    return 0;
+}
+#endif
+
 // Register ZMK event listener
 ZMK_LISTENER(tps43_idle_sleeper, on_activity_state);
 // Subscribe to activity state change events
 ZMK_SUBSCRIPTION(tps43_idle_sleeper, zmk_activity_state_changed);
+#if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
+ZMK_LISTENER(tps43_usb_power, on_usb_state);
+ZMK_SUBSCRIPTION(tps43_usb_power, zmk_usb_conn_state_changed);
+#endif

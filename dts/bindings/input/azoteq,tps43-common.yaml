@@ -344,6 +344,14 @@ properties:
       Written to the REPORT_RATE_LP2 register (0x0582).
       Only written if explicitly set.
 
+  report-rate-lp2-usb:
+    type: int
+    required: false
+    description: |
+      LP2 report rate in milliseconds to use while USB power is present.
+      The USB power state is monitored by the driver integration. The configured
+      report-rate-lp2 value is restored when USB power is removed.
+
   timeout-active:
     type: int
     required: false

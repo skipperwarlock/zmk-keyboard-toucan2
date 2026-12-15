@@ -1478,6 +1478,7 @@ static int tps43_init(const struct device *dev) {
         .report_rate_idle = DT_INST_PROP_OR(inst, report_rate_idle, -1),                             \
         .report_rate_lp1 = DT_INST_PROP_OR(inst, report_rate_lp1, -1),                               \
         .report_rate_lp2 = DT_INST_PROP_OR(inst, report_rate_lp2, -1),                               \
+        .report_rate_lp2_usb = DT_INST_PROP_OR(inst, report_rate_lp2_usb, -1),                       \
         .timeout_active = DT_INST_PROP_OR(inst, timeout_active, -1),                                 \
         .timeout_idle_touch = DT_INST_PROP_OR(inst, timeout_idle_touch, -1),                         \
         .timeout_idle = DT_INST_PROP_OR(inst, timeout_idle, -1),                                     \
@@ -1510,4 +1511,36 @@ int tps43_set_sleep(const struct device *dev, bool sleep) {
         return -EINVAL;
     }
     return tps43_set_suspend(dev, sleep);
+}
+
+int tps43_set_lp2_report_rate(const struct device *dev, uint16_t rate_ms) {
+    if (dev == NULL || rate_ms == 0 || !device_is_ready(dev)) {
+        return -EINVAL;
+    }
+
+    struct tps43_drv_data *drv_data = dev->data;
+    if (!drv_data->initialized) {
+        return -EAGAIN;
+    }
+
+    // A rate change may arrive while the sensor is suspended (for example,
+    // USB power connected after an idle period). Resume it before writing.
+    int ret = tps43_set_sleep(dev, false);
+    if (ret != 0) {
+        return ret;
+    }
+
+    if (k_sem_take(&drv_data->lock, K_MSEC(100)) != 0) {
+        return -EBUSY;
+    }
+
+    tps43_force_communication(dev);
+    ret = tps43_i2c_write_reg16(dev, TPS43_REG_REPORT_RATE_LP2, rate_ms);
+    tps43_end_communication_window(dev);
+    k_sem_give(&drv_data->lock);
+
+    if (ret == 0) {
+        LOG_INF("LP2 report rate changed to %u ms", rate_ms);
+    }
+    return ret;
 }

@@ -14,7 +14,7 @@
         bspc_tab: bspc_tab {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            bindings = <&kp BSPC>, <&kp TAB>;
+            bindings = <&mt_thumb_lshift_td>, <&kp TAB>;
             mods = <(MOD_LALT|MOD_RALT|MOD_LCTL|MOD_RCTL)>;
             keep-mods = <(MOD_LALT|MOD_RALT)>;
         };
@@ -102,6 +102,33 @@
             bindings = <&kp LSHFT>, <&kp CAPS>;
         };
 
+        td_thumb_rshift_caps: td_thumb_rshift_caps {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp RSHFT>, <&kp CAPS>;
+        };
+
+        mt_thumb_lshift_td: mt_thumb_lshift_td {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <0>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <0>;
+            bindings = <&td_shift_caps>, <&thumb_lshift_layer>;
+        };
+
+        mt_thumb_rshift_td: mt_thumb_rshift_td {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <0>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <0>;
+            bindings = <&td_thumb_rshift_caps>, <&thumb_rshift_layer>;
+        };
+
         td_shift_gui: td_shift_gui {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
@@ -116,33 +143,29 @@
             bindings = <&mo 3>, <&to 3>;
         };
 
-        sk_quick: sticky_key_quick_release {
-            compatible = "zmk,behavior-sticky-key";
-            #binding-cells = <1>;
-            bindings = <&kp>;
-            release-after-ms = <1000>;
-            quick-release;
-        };
-
-        mt_gui_sk: mod_tap_gui_sticky_shift {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <100>;
-            quick-tap-ms = <175>;
-            require-prior-idle-ms = <0>;
-            bindings = <&kp>, <&sk_quick>;
-        };
-
-        td_gui_nav: td_gui_nav {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&mt_gui_sk LSHFT LSHFT>, <&kp CAPS>;
-        };
     };
 
     macros {
+        thumb_lshift_layer: thumb_lshift_layer {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo 6 &kp LSHFT>,
+                       <&macro_pause_for_release>,
+                       <&macro_release &kp LSHFT &mo 6>;
+        };
+
+        thumb_rshift_layer: thumb_rshift_layer {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo 6 &kp RSHFT>,
+                       <&macro_pause_for_release>,
+                       <&macro_release &kp RSHFT &mo 6>;
+        };
+
         bt0_sel: bt0_sel {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -210,14 +233,6 @@
     combos {
         compatible = "zmk,combos";
 
-        // Press both home-row Shift keys (D + K) to enable Caps Word.
-        combo_dk_caps_word {
-            timeout-ms = <50>;
-            key-positions = <15 20>;
-            bindings = <&caps_word>;
-            layers = <BASE>;
-        };
-
         combo_d_space {
             timeout-ms = <280>;
             key-positions = <15 40>;
@@ -258,13 +273,6 @@
             timeout-ms = <50>;
             key-positions = <6 18>;
             bindings = <&mo 4>;
-            layers = <BASE>;
-        };
-
-        combo_tg_gui {
-            timeout-ms = <50>;
-            key-positions = <5 17>;
-            bindings = <&kp LGUI>;
             layers = <BASE>;
         };
 
@@ -347,9 +355,9 @@
             display-name = "BASE";
             bindings = <
                 &kp GRAVE     &kp Q                  &kp W                  &kp E                  &kp R                  &mt DEL T                &mt PSCRN Y            &kp U                  &kp I                  &kp O                  &kp P                 &kp BSLH
-                &kp TAB                &kp A                  &mt LALT S             &mt_pos_left LSHFT D   &mt LCTRL F            &kp G                    &kp H                  &mt RCTRL J            &mt_pos_right RSHFT K   &mt RALT L             &lt 1 SEMI            &kp SQT
+                &kp TAB                &kp A                  &mt LALT S             &mt LSHFT D            &mt LCTRL F            &kp G                    &kp H                  &mt RCTRL J            &mt RSHFT K             &mt RALT L             &lt 1 SEMI            &kp SQT
                 &td_shift_caps         &kp Z                  &kp X                  &kp C                  &kp V                  &kp B                    &kp N                  &kp M                  &kp COMMA              &kp DOT                &kp FSLH              &kp RSHFT
-                &td_gui_nav            &td_num                &bspc_tab              &kp RET                &kp SPACE              &kp DEL
+                &kp LGUI               &td_num                &bspc_tab              &mt_thumb_rshift_td   &kp SPACE              &kp DEL
             >;
         };
 
@@ -400,6 +408,16 @@
                 &trans                 &trans                 &trans                 &trans                 &trans                 &trans                   &trans                 &kp DLLR               &kp PRCNT              &kp CARET              &trans                 &trans
                 &trans                 &trans                 &trans                 &trans                 &trans                 &trans                   &trans                 &kp EXCL               &kp AT                 &kp HASH               &trans                 &trans
                 &trans                 &trans                 &trans                   &trans                 &trans                 &trans
+            >;
+        };
+
+        layer_6 {
+            display-name = "THUMB SHIFT";
+            bindings = <
+                &trans                 &trans                 &trans                 &trans                 &trans                 &trans                   &trans                 &trans                 &trans                 &trans                 &trans                 &trans
+                &trans                 &trans                 &trans                 &trans                 &trans                 &trans                   &trans                 &trans                 &trans                 &trans                 &trans                 &trans
+                &trans                 &trans                 &trans                 &trans                 &trans                 &trans                   &trans                 &trans                 &trans                 &trans                 &trans                 &trans
+                &trans                 &trans                 &kp BSPC               &kp RET                &trans                 &trans
             >;
         };
     };
